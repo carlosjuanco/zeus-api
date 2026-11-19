@@ -62,7 +62,7 @@ class TeacherController extends Controller
              */
             ->with(['school' => function ($query) {
                 // No olvides incluir 'id' que es la FK
-                $query->select(['id', 'name']);
+                $query->select(['id', 'name', 'community_id']);
             }])
             ->where(function ($query) use ($search) {
                 $query->where('name', 'like', "%$search%")
