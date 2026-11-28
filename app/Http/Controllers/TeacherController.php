@@ -559,9 +559,21 @@ class TeacherController extends Controller
             ->select([
                 'c.id',
                 'c.name',
+                'c.community_id',
             ])
             ->where('id', $teacher->school_id)
             ->first();
+
+        $community = DB::table('communities as c')
+            ->select([
+                'c.id',
+                'c.name',
+            ])
+            ->where('id', $school->community_id)
+            ->first();
+
+        // 👇 aquí asigno la comunidad como propiedad
+        $school->community = $community;
 
         // 👇 aquí asigno la escuela como propiedad
         $teacher->school = $school;
