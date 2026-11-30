@@ -2255,6 +2255,7 @@ class TeacherTest extends TestCase
             $this->assertArrayHasKey('school', $data[0]);
             $this->assertArrayHasKey('id', $data[0]['school']);
             $this->assertArrayHasKey('name', $data[0]['school']);
+            $this->assertArrayHasKey('community', $data[0]['school']);
         }
 
         $this->post('api/logout');
@@ -2317,7 +2318,7 @@ class TeacherTest extends TestCase
                         'language',
                         'language_variant',
                         'school_id',
-                        'school' => ['id', 'name']
+                        'school' => ['id', 'name', 'community']
                     ]
                 ]
             ]);
